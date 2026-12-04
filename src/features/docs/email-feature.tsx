@@ -271,6 +271,56 @@ poller.result(timeout=10)`}
           indexed pages.
         </p>
       </DocSection>
+      <DocSection title="Read SES events from SQS">
+        <p>
+          To test the queue consumer your application runs in production,
+          configure the destination through the admin listener. For example,
+          send this request to port 9001 after signing in if required.
+        </p>
+        <pre>
+          <code>{`PUT /admin/v1/ses-event-destinations/order-mail
+Content-Type: application/json
+
+{"queue":"mail-events","event_types":["Delivery","Bounce","Complaint"]}`}</code>
+        </pre>
+        <ol>
+          <li>
+            Send through SES with <code>ConfigurationSetName</code> set to{' '}
+            <code>order-mail</code>.
+          </li>
+          <li>
+            Simulate an event with <code>POST /admin/v1/ses-events</code> using
+            the returned message ID.
+          </li>
+          <li>
+            Point an SQS SDK client at the provider listener (port 9000), using
+            region <code>us-east-1</code> and the same local AWS credentials as
+            SES. Call <code>GetQueueUrl</code> for <code>mail-events</code>,
+            then pass the returned URL to <code>ReceiveMessage</code>.
+          </li>
+        </ol>
+        <p>
+          The message body contains the SNS <code>Notification</code> envelope.
+          Its <code>Message</code> string contains the SES event JSON. Set{' '}
+          <code>raw_delivery</code> to <code>true</code> to receive the SES
+          event JSON directly. The same destination can also retain an HTTP
+          callback.
+        </p>
+        <p>
+          Request up to 10 messages per call and long-poll for up to 20 seconds.
+          A received message is hidden for 30 seconds by default. Extend or
+          release it with <code>ChangeMessageVisibility</code>, and acknowledge
+          it with <code>DeleteMessage</code> or <code>DeleteMessageBatch</code>.
+          Use the receipt handle from the latest receive. Messages and their
+          visibility survive emulator restarts.
+        </p>
+        <p>
+          Use <code>GET /admin/v1/sqs-queues/mail-events/messages</code> to see
+          waiting and in-flight messages. Send <code>DELETE</code> to the same
+          path to purge both. The queue API supports the standard-queue
+          operations listed here through the modern AWS JSON protocol.
+        </p>
+      </DocSection>
       <DocSection title="Supported behavior">
         <ul>
           <li>
@@ -286,7 +336,8 @@ poller.result(timeout=10)`}
           <li>
             SES v2 supports <code>Content.Simple</code>, destinations, reply-to
             addresses, subject and body charset metadata, and selected custom
-            headers. It does not support attachments.
+            headers and regular or inline attachments. The total message size is
+            limited to 40 MiB.
           </li>
           <li>
             ACS Email supports API versions <code>2023-03-01</code>,{' '}
