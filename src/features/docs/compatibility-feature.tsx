@@ -14,8 +14,9 @@ export default function CompatibilityDocsFeature() {
           variants are rejected explicitly; deferred services have no current
           support contract. Sqrzl is intended for development and CI, with local
           capture and simulated delivery. It does not provide cloud IAM, real
-          email or SMS delivery, Google OAuth issuance or validation, or actual
-          cloud KMS encryption.
+          email or SMS delivery, or Google OAuth issuance or validation. The
+          <a href="docs/vault/"> local vault adapters</a> emulate selected key,
+          encryption, and secret operations.
         </p>
         <p>
           The{' '}
@@ -25,6 +26,31 @@ export default function CompatibilityDocsFeature() {
           is the detailed reference for each method, path, selector and
           boundary. A passing request does not establish full provider parity.
         </p>
+      </DocSection>
+      <DocSection title="References by surface">
+        <ul>
+          <li>
+            <a href="docs/s3/">Amazon S3</a>,{' '}
+            <a href="docs/azure-blob/">Azure Blob Storage</a>,{' '}
+            <a href="docs/gcs/">Google Cloud Storage</a>, and{' '}
+            <a href="docs/oci/">OCI Object Storage</a> cover provider endpoints,
+            credentials, and selected storage behaviors.
+          </li>
+          <li>
+            <a href="docs/email/">Email and SES-to-SQS</a> and{' '}
+            <a href="docs/sms/">SMS and MMS</a> cover capture, delivery
+            simulation, and callbacks.
+          </li>
+          <li>
+            <a href="docs/vault/">Keys and secrets</a> documents the supported
+            vault operations and their selectors.
+          </li>
+          <li>
+            <a href="docs/admin/">Admin UI and HTTP API</a> links the versioned
+            OpenAPI contract. <a href="docs/mcp/">MCP</a> explains how to
+            discover the tool schemas at runtime.
+          </li>
+        </ul>
       </DocSection>
       <DocSection title="Versioned certified subset">
         <p>

@@ -18,7 +18,7 @@ const routeMetadata: Record<string, { title: string; description: string }> = {
   '/': {
     title: 'Sqrzl Emulator',
     description:
-      'Run object storage, email, and messaging services locally with the Sqrzl emulator.',
+      'Run object storage, email, messaging, and vault services locally with the Sqrzl emulator.',
   },
   '/docs': {
     title: 'Documentation | Sqrzl Emulator',
@@ -28,7 +28,17 @@ const routeMetadata: Record<string, { title: string; description: string }> = {
   '/docs/quick-start': {
     title: 'Quickstart | Sqrzl Emulator',
     description:
-      'Start Sqrzl with Docker Compose and check the local services.',
+      'Pull the published Sqrzl Docker image and check the local services.',
+  },
+  '/docs/admin': {
+    title: 'Admin UI and HTTP API | Sqrzl Emulator',
+    description:
+      'Inspect captures, manage local storage, and automate test setup with the admin HTTP API.',
+  },
+  '/docs/vault': {
+    title: 'Keys and secrets | Sqrzl Emulator',
+    description:
+      'Connect AWS KMS, AWS Secrets Manager, Azure Key Vault, and Google Cloud KMS clients to Sqrzl.',
   },
   '/docs/mcp': {
     title: 'Model Context Protocol | Sqrzl Emulator',

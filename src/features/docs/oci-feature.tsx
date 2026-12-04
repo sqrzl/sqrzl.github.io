@@ -53,6 +53,18 @@ export default function OciDocsFeature() {
           Object Storage calls.
         </p>
       </DocSection>
+      <DocSection title="Object workflows">
+        <p>
+          The OCI adapter supports selected namespace discovery, bucket and
+          object CRUD, metadata, range reads, pagination, multipart uploads,
+          pre-authenticated requests, and archive-tier workflows. Bucket tiers
+          are Standard and Archive. Objects can also use InfrequentAccess.
+        </p>
+        <p>
+          Use the <a href="docs/compatibility/">operation matrix</a> for the
+          accepted PAR and multipart request variants.
+        </p>
+      </DocSection>
     </DocsLayout>
   );
 }

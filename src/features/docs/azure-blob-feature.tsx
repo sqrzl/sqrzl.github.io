@@ -58,6 +58,22 @@ export default function AzureBlobDocsFeature() {
           <a href="docs/compatibility/">compatibility matrix</a>.
         </p>
       </DocSection>
+      <DocSection title="Blob types and data protection">
+        <p>
+          Test selected block, append, and page blob operations, blob and
+          container leases, snapshots, versions, and immutability. Create a
+          container with <code>x-sqrzl-azure-versioning-enabled: true</code> or
+          <code> x-sqrzl-azure-soft-delete-days</code> for local history tests.
+          Use <code>versionid</code> to select a version.
+        </p>
+        <p>
+          <code>AZURE_ENCRYPTION_SCOPES</code> declares scope names for writes
+          and the SAS <code>ses</code> field. Server-side copy supports the
+          selected same-account synchronous flow. The user-delegation key
+          endpoint accepts a local token matching <code>AZURE_ACCOUNT_KEY</code>
+          and can issue a key for signing delegation SAS requests.
+        </p>
+      </DocSection>
     </DocsLayout>
   );
 }
