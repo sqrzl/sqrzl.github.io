@@ -38,6 +38,43 @@ export default function S3DocsFeature() {
         </p>
       </DocSection>
 
+      <DocSection title="Share presigned URLs with a browser">
+        <p>
+          Configure the SDK to use path-style S3 addressing and the same URL the
+          browser will use, for example <code>http://s3.localhost:19090</code>.
+          The signature includes the host and port. Make the name resolve from
+          your application container as well, for example with Docker Compose
+          <code> extra_hosts: ["s3.localhost:host-gateway"]</code> and a
+          <code> 19090:9000</code> port mapping.
+        </p>
+        <pre>
+          <code>{`SQRZL_S3_PATH_STYLE_ONLY=true
+SQRZL_BUCKET_LIST=uploads
+SQRZL_BUCKET_CORS_ORIGINS=http://localhost:5173`}</code>
+        </pre>
+        <p>
+          For specific CORS rules, use <code>GET</code>, <code>PUT</code>, or{' '}
+          <code>DELETE /admin/v1/buckets/uploads/cors</code> on the admin
+          listener (port 9001 by default). Send a JSON object with a{' '}
+          <code>rules</code> array when replacing the rules.
+        </p>
+        <pre>
+          <code>{`{
+  "rules": [{
+    "allowed_origins": ["http://localhost:5173"],
+    "allowed_methods": ["GET", "PUT", "HEAD"],
+    "allowed_headers": ["*"],
+    "expose_headers": ["ETag"],
+    "max_age_seconds": 300
+  }]
+}`}</code>
+        </pre>
+        <p>
+          Both the admin and S3 APIs read and write the same bucket CORS
+          configuration.
+        </p>
+      </DocSection>
+
       <DocSection title="Python example">
         <p>Install boto3, then create a bucket and write an object:</p>
         <pre>

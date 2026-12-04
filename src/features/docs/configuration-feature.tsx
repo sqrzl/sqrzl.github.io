@@ -69,6 +69,26 @@ export default function ConfigurationDocsFeature() {
             </tr>
             <tr>
               <td>
+                <code>SQRZL_S3_PATH_STYLE_ONLY</code>
+              </td>
+              <td>
+                Set to <code>true</code> to take the S3 bucket from the URL path
+                for every host. Use with an SDK configured for path-style
+                addressing.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <code>SQRZL_BUCKET_CORS_ORIGINS</code>
+              </td>
+              <td>
+                Comma-separated browser origins for startup buckets without CORS
+                rules. Allows GET, PUT, HEAD and all request headers, and
+                exposes <code>ETag</code>.
+              </td>
+            </tr>
+            <tr>
+              <td>
                 <code>SQRZL_LOG_FORMAT</code>
               </td>
               <td>

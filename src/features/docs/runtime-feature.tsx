@@ -73,6 +73,41 @@ export default function RuntimeDocsFeature() {
           environment.
         </p>
       </DocSection>
+      <DocSection title="Arm a provider failure for an SDK request">
+        <p>
+          Use the admin listener to fail matching S3, SES, or Twilio requests
+          from your application. The SDK sends its usual request headers. This
+          example throttles the next SES send to one test recipient.
+        </p>
+        <pre>
+          <code>{`POST /admin/v1/failpoints
+Content-Type: application/json
+
+{
+  "provider": "ses",
+  "operation": "SendEmail",
+  "match": {"recipient": "retry@example.test"},
+  "failure": "TooManyRequests",
+  "times": 1
+}`}</code>
+        </pre>
+        <p>
+          Omit <code>operation</code> for any supported request on the provider.
+          Use <code>bucket</code> and <code>key_prefix</code> to filter S3, or
+          <code> recipient</code> for SES and Twilio message sends. The first
+          matching rule with remaining uses applies. Set <code>times</code> to{' '}
+          <code>"until_cleared"</code> for a persistent rule within the process.
+        </p>
+        <p>
+          Inspect counts with <code>GET /admin/v1/failpoints</code> and recent
+          hits with <code>GET /admin/v1/failpoints/history</code>. Use{' '}
+          <code>DELETE /admin/v1/failpoints/&#123;id&#125;</code> to clear one
+          rule, or delete the collection to clear all rules. HTTP responses
+          carry <code>x-sqrzl-failpoint-applied</code>. With{' '}
+          <code>response-loss-after-commit</code> the connection closes after
+          the write and the hit is available in admin history.
+        </p>
+      </DocSection>
       <DocSection title="Stop gracefully">
         <pre>
           <code>docker compose down --timeout 35</code>
