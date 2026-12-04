@@ -25,6 +25,10 @@ while (true) {
     const expected = [
       ['', 'Run your cloud services locally'],
       ['__site-check__/nested/missing', 'Page not found', 404],
+      ['docs/quick-start/', 'docker pull ghcr.io/sqrzl/sqrzl:latest'],
+      ['docs/admin/', 'public/openapi.yml'],
+      ['docs/mcp.md', 'needs neither a bearer token'],
+      ['docs/vault.md', 'AWS Secrets Manager'],
       ['docs/configuration/', 'TWILIO_ACCOUNT_SID'],
       ['docs/runtime/', 'SQRZL_MAX_CONNECTIONS'],
       ['docs/compatibility/', 'local-core-v1'],

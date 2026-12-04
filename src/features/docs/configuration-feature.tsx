@@ -27,10 +27,9 @@ export default function ConfigurationDocsFeature() {
           admin API open while keeping provider API authentication enabled.
         </p>
         <p>
-          Health lists the providers whose authentication is actually enforced.
-          MCP uses the same listener but has its own OAuth bearer-token flow
-          when protected. See <a href="docs/mcp/">MCP configuration</a> before
-          connecting an MCP client to an authenticated instance.
+          Health lists the providers whose authentication is enforced. MCP uses
+          the same listener and accepts token-free local clients by default.
+          Configure <a href="docs/mcp/">MCP OAuth</a> separately when needed.
         </p>
       </DocSection>
 
@@ -89,6 +88,15 @@ export default function ConfigurationDocsFeature() {
             </tr>
             <tr>
               <td>
+                <code>SQRZL_LIFECYCLE_HOURS</code>
+              </td>
+              <td>
+                Time between bucket lifecycle passes in hours. Defaults to{' '}
+                <code>1</code>.
+              </td>
+            </tr>
+            <tr>
+              <td>
                 <code>SQRZL_LOG_FORMAT</code>
               </td>
               <td>
@@ -138,6 +146,43 @@ export default function ConfigurationDocsFeature() {
           fail startup before storage is created.
         </p>
       </DocSection>
+      <DocSection title="Vault settings">
+        <table>
+          <thead>
+            <tr>
+              <th>Variable</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <code>SQRZL_VAULT_KEY</code>
+              </td>
+              <td>
+                Base64-encoded 32-byte key for persisted vault state. Reuse it
+                with the same volume.
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <code>SQRZL_AZURE_VAULT_TOKEN</code>
+              </td>
+              <td>Local Azure Key Vault bearer token.</td>
+            </tr>
+            <tr>
+              <td>
+                <code>SQRZL_GOOGLE_KMS_TOKEN</code>
+              </td>
+              <td>Local Google Cloud KMS bearer token.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          See <a href="docs/vault/">Keys and secrets</a> for connection and
+          persistence details.
+        </p>
+      </DocSection>
       <DocSection title="Provider settings">
         <table>
           <thead>
@@ -161,6 +206,15 @@ export default function ConfigurationDocsFeature() {
                 <code>AZURE_ACCOUNT_KEY</code>
               </td>
               <td>Azure storage account key; configure with AZURE_ACCOUNT.</td>
+            </tr>
+            <tr>
+              <td>
+                <code>AZURE_ENCRYPTION_SCOPES</code>
+              </td>
+              <td>
+                Comma-separated local scope names that Azure Blob writes and SAS
+                scope fields may reference.
+              </td>
             </tr>
             <tr>
               <td>

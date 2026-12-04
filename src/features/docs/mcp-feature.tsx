@@ -26,19 +26,27 @@ export default function McpDocsFeature() {
           </div>
         </dl>
         <p>
-          The MCP endpoint shares the UI and admin listener. Its default port is{' '}
-          <code>9001</code> (<code>SQRZL_UI_PORT</code>); the provider storage
-          endpoint on <code>9000</code> is separate. If you map a different host
-          port, use that port in the MCP URL. Connect with an MCP client that
-          supports Streamable HTTP; Sqrzl does not require a separate MCP
-          process or a custom protocol.
+          Add the URL to a client that supports Streamable HTTP. The default
+          connection needs neither a bearer token nor an admin session cookie.
+          To check the endpoint directly, send an initialization request.
+        </p>
+        <pre>
+          <code>{`curl --fail-with-body -i http://localhost:9001/mcp \
+  -H 'Accept: application/json, text/event-stream' \
+  --json '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"sqrzl-local","version":"1.0"}}}'`}</code>
+        </pre>
+        <p>
+          The endpoint shares the <a href="docs/admin/">admin listener</a>. Use
+          its mapped port if it differs from <code>9001</code>. MCP clients
+          negotiate the protocol and manage any session IDs.
         </p>
       </DocSection>
 
       <DocSection title="Tools">
         <p>
-          Use the MCP client's tool discovery to see the schemas available from
-          the running Sqrzl version. The tool set covers:
+          Use <code>tools/list</code> to discover schemas and{' '}
+          <code>tools/call</code> to invoke tools on the running Sqrzl version.
+          The tool set covers the following operations.
         </p>
         <ul>
           <li>
@@ -54,7 +62,9 @@ export default function McpDocsFeature() {
           <li>
             Captured email and simulated text messages, including{' '}
             <code>mail_send_simulate</code>, <code>text_send_simulate</code>,
-            inbound-message simulation, and delivery transitions.
+            inbound-message simulation, delivery transitions, and callback
+            inspection. SES event tools also configure queue or callback
+            destinations.
           </li>
           <li>
             Usage diagnostics through <code>usage_query</code>.
@@ -62,11 +72,15 @@ export default function McpDocsFeature() {
         </ul>
         <p>
           Tool calls use the same emulator services and stores as the admin UI
-          and admin HTTP API, so changes and captured messages are visible
-          there too. Email tools capture messages and text tools simulate
-          delivery; neither sends to real recipients. Read tools use{' '}
-          <code>sqrzl:read</code>; changes use{' '}
-          <code>sqrzl:write</code> when OAuth is enabled.
+          and admin HTTP API, so changes and captured messages are visible there
+          too. Email tools capture messages and text tools simulate delivery;
+          neither sends to real recipients. Read tools use{' '}
+          <code>sqrzl:read</code>; changes use <code>sqrzl:write</code> when
+          OAuth is enabled.
+        </p>
+        <p>
+          Manage failpoint rules, bucket CORS, and queue inspection through the{' '}
+          <a href="docs/admin/">admin HTTP API</a>.
         </p>
       </DocSection>
 
@@ -114,22 +128,19 @@ export default function McpDocsFeature() {
         </p>
       </DocSection>
 
-      <DocSection title="Authentication">
+      <DocSection title="Optional OAuth">
         <p>
-          MCP is open when provider authentication is off and{' '}
-          <code>SQRZL_MCP_AUTH_ENABLED</code> is false. The checked-in Compose
-          setup sets <code>admin</code> and <code>sqrzl-secret</code>, which
-          protect MCP too; those credentials are not OAuth bearer tokens, and
-          Compose does not configure OAuth by default. Add the OAuth settings
-          below before using protected MCP, or remove both generic access-key
-          variables for a local open session. Removing them also opens provider
-          and admin APIs, so keep that listener bound to loopback.
+          Provider credentials and admin sign-in leave local MCP token-free by
+          default. To require a bearer token, configure OAuth for MCP
+          separately. A complete OAuth configuration enables protection when the
+          flag is unset. Set <code>SQRZL_MCP_AUTH_ENABLED=false</code> to use
+          the local endpoint without a token.
         </p>
         <p>
           Sqrzl does not issue OAuth tokens. It validates bearer tokens against
-          the configured JWKS and checks token expiration, issuer, audience,
-          and the scope needed for each read or write. The authorization server
-          must issue tokens for the exact resource URL.
+          the configured JWKS and checks token expiration, issuer, audience, and
+          the scope needed for each read or write. The authorization server must
+          issue tokens for the exact resource URL.
         </p>
         <table>
           <thead>
@@ -163,9 +174,9 @@ export default function McpDocsFeature() {
 
       <DocSection title="OAuth configuration">
         <p>
-          Set all five resource-server values. The URLs below are examples;
-          replace them with your authorization server's real endpoints and
-          claims.
+          Set <code>SQRZL_MCP_AUTH_ENABLED=true</code> and all five
+          resource-server values. Replace the example URLs and claim values with
+          your authorization server’s configuration.
         </p>
         <pre>
           <code>
@@ -178,9 +189,9 @@ export default function McpDocsFeature() {
           <code>SQRZL_MCP_RESOURCE_URL</code> must be an absolute URL whose path
           is exactly <code>/mcp</code>. The resource and authorization-server
           URLs can use HTTP for local development; the JWKS URL must use HTTPS.
-          The configured issuer and audience must exactly match the access
-          token claims. See <a href="docs/configuration/">Configuration</a> for
-          other runtime settings.
+          The configured issuer and audience must exactly match the access token
+          claims. See <a href="docs/configuration/">Configuration</a> for other
+          runtime settings.
         </p>
       </DocSection>
 
@@ -194,7 +205,6 @@ export default function McpDocsFeature() {
           omit the <code>Origin</code> header are allowed.
         </p>
       </DocSection>
-
     </DocsLayout>
   );
 }

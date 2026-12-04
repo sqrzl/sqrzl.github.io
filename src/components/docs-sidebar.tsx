@@ -23,7 +23,11 @@ const sections = [
   },
   {
     title: 'Client integrations',
-    pages: [{ key: 'mcp', label: 'Model Context Protocol', href: 'docs/mcp/' }],
+    pages: [
+      { key: 'admin', label: 'Admin UI and HTTP API', href: 'docs/admin/' },
+      { key: 'mcp', label: 'Model Context Protocol', href: 'docs/mcp/' },
+      { key: 'vault', label: 'Keys and secrets', href: 'docs/vault/' },
+    ],
   },
   {
     title: 'Storage APIs',

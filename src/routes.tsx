@@ -6,6 +6,7 @@ import {
 } from '@askrjs/askr/router';
 
 import App from './app';
+import AdminDocsPage from './pages/docs/admin';
 import AzureBlobDocsPage from './pages/docs/azure-blob';
 import CompatibilityDocsPage from './pages/docs/compatibility';
 import ConfigurationDocsPage from './pages/docs/configuration';
@@ -20,6 +21,7 @@ import QuickStartDocsPage from './pages/docs/quick-start';
 import S3DocsPage from './pages/docs/s3';
 import SmsDocsPage from './pages/docs/sms';
 import GcsDocsPage from './pages/docs/gcs';
+import VaultDocsPage from './pages/docs/vault';
 import HomePage from './pages/index';
 import NotFoundPage from './pages/not-found';
 
@@ -28,7 +30,9 @@ export const registry = createRouteRegistry(() => {
     route('/', HomePage);
     route('/docs', DocsIndexPage);
     route('/docs/quick-start', QuickStartDocsPage);
+    route('/docs/admin', AdminDocsPage);
     route('/docs/mcp', McpDocsPage);
+    route('/docs/vault', VaultDocsPage);
     route('/docs/s3', S3DocsPage);
     route('/docs/azure-blob', AzureBlobDocsPage);
     route('/docs/gcs', GcsDocsPage);

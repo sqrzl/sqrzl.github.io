@@ -108,6 +108,27 @@ Content-Type: application/json
           the write and the hit is available in admin history.
         </p>
       </DocSection>
+      <DocSection title="Inject a fault through request headers">
+        <p>
+          S3, Azure Blob, GCS JSON and XML, and OCI Object Storage also accept
+          <code> x-sqrzl-failpoint</code> directly on a request. Use this path
+          when the test controls the request headers.
+        </p>
+        <p>
+          It supports redirects, conditional conflicts where applicable,
+          throttling and transient errors, delays before and after commit,
+          response loss, truncation, and checksum or pagination receipt changes.
+          Use <code>x-sqrzl-failpoint-delay-ms</code> to change the default 1000
+          ms timeout delay.
+        </p>
+        <p>
+          Read the{' '}
+          <a href="https://github.com/sqrzl/sqrzl-emulator/blob/main/README.md#protocol-conformance-and-deterministic-failures">
+            failpoint reference
+          </a>{' '}
+          for the exact values and provider behavior.
+        </p>
+      </DocSection>
       <DocSection title="Stop gracefully">
         <pre>
           <code>docker compose down --timeout 35</code>

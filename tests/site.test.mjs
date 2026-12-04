@@ -52,6 +52,27 @@ test('operating guide and compatibility page expose the current bounded contract
   assert.match(text(compatibility.content), /2024-11-04/);
 });
 
+test('published guides cover container setup, admin HTTP, MCP, and vaults', () => {
+  const guideText = (path) => {
+    const page = pages.find((item) => item.path === path);
+    assert.ok(page, path);
+    return text(page.content);
+  };
+  const image = /docker pull ghcr\.io\/sqrzl\/sqrzl:latest/;
+  assert.match(guideText('/'), image);
+  assert.match(guideText('/docs/quick-start'), image);
+  assert.match(guideText('/docs/admin'), /admin OpenAPI reference/);
+  assert.match(guideText('/docs/mcp'), /needs neither a bearer token/);
+  for (const service of [
+    'AWS KMS',
+    'AWS Secrets Manager',
+    'Azure Key Vault',
+    'Google Cloud KMS',
+  ]) {
+    assert.ok(guideText('/docs/vault').includes(service), service);
+  }
+});
+
 test('every rendered page has one main landmark and one primary heading', () => {
   for (const page of pages) {
     assert.equal(

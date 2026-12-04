@@ -1,6 +1,6 @@
 # Sqrzl
 
-> Sqrzl is a local emulator for object storage, email, and SMS APIs. It captures provider requests for development and CI; it does not deliver email or text messages to real recipients.
+> Sqrzl is a local emulator for object storage, email, SMS, and vault APIs. It captures provider requests for development and CI; it does not deliver email or text messages to real recipients.
 
 Start with the quickstart. The HTTP API listens on port 9000, the admin UI on port 9001, and SMTP on port 2525. Provider support is intentionally partial; check the compatibility matrix before relying on an operation or field.
 
@@ -8,7 +8,9 @@ For the complete documentation content in one file, see [full text documentation
 
 ## Getting started
 
-- [Quickstart](https://sqrzl.github.io/docs/quick-start/): Start Sqrzl with Docker Compose and check readiness.
+- [Quickstart](https://sqrzl.github.io/docs/quick-start/): Pull `ghcr.io/sqrzl/sqrzl:latest` and check readiness.
+- [Admin UI and HTTP API](https://sqrzl.github.io/docs/admin/): Inspect captured data and automate test setup.
+- [Keys and secrets](https://sqrzl.github.io/docs/vault/): Connect local AWS KMS, Secrets Manager, Azure Key Vault, and Google Cloud KMS clients.
 - [MCP integration](https://sqrzl.github.io/docs/mcp/): Connect with Streamable HTTP, discover tools and resources, and configure OAuth.
 - [Configuration](https://sqrzl.github.io/docs/configuration/): Configure authentication, ports, storage, and request limits.
 - [Runtime and diagnostics](https://sqrzl.github.io/docs/runtime/): Admission limits, graceful draining, subsystem readiness and Prometheus metrics.

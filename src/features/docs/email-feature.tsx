@@ -360,9 +360,9 @@ Content-Type: application/json
         <p>
           <code>SQRZL_MAX_REQUEST_BYTES</code> defaults to 128 MiB per HTTP
           request body or SMTP <code>DATA</code> payload. Separately, each
-          capture transaction has a conservative 64 MiB projected aggregate
-          materialization limit. It accounts for fan-out copies, raw MIME,
-          attachments, and stored records.
+          capture has a separate 64 MiB general materialization budget. SES and
+          Azure Email attachment-bearing captures stage recipient copies
+          sequentially, with provider-specific message size limits.
         </p>
         <p>
           Oversized HTTP requests receive a provider-shaped <code>413</code>;

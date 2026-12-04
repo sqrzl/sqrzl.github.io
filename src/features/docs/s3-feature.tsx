@@ -114,6 +114,21 @@ SQRZL_BUCKET_CORS_ORIGINS=http://localhost:5173`}</code>
           unbounded full GET.
         </p>
       </DocSection>
+      <DocSection title="Bucket and object behavior">
+        <p>
+          The S3 adapter supports selected bucket and object CRUD, listing and
+          versions, ACLs, policies, tags, lifecycle, CORS, website hosting,
+          Requester Pays, multipart uploads, and Object Lock. Both path-style
+          and virtual-hosted addressing are available.
+        </p>
+        <p>
+          Use <code>x-amz-bucket-object-lock-enabled: true</code> when creating
+          a bucket for retention and legal-hold tests. It enables versioning in
+          that bucket. The selected Object Lock writes require a valid
+          <code> Content-MD5</code> header. Server-side encryption headers model
+          selected S3 request contracts.
+        </p>
+      </DocSection>
     </DocsLayout>
   );
 }

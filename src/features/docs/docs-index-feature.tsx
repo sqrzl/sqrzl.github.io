@@ -11,7 +11,14 @@ const guides = [
   {
     href: 'docs/quick-start/',
     title: 'Quickstart',
-    description: 'Start Sqrzl with Docker Compose and check that it is ready.',
+    description:
+      'Pull the published Docker image and check that Sqrzl is ready.',
+  },
+  {
+    href: 'docs/admin/',
+    title: 'Admin UI and HTTP API',
+    description:
+      'Manage buckets, inspect captures, and set up local tests over HTTP.',
   },
   {
     href: 'docs/mcp/',
@@ -39,6 +46,12 @@ const guides = [
     title: 'Connect OCI Object Storage',
     description:
       'Set the endpoint, namespace, and optional request-signing identity.',
+  },
+  {
+    href: 'docs/vault/',
+    title: 'Keys and secrets',
+    description:
+      'Use local AWS KMS, Secrets Manager, Azure Key Vault, and Google Cloud KMS.',
   },
   {
     href: 'docs/configuration/',

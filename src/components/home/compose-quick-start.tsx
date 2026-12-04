@@ -9,22 +9,13 @@ export function ComposeQuickStart() {
     >
       <div>
         <h2 id="start-heading">Start the emulator</h2>
-        <p>Build from source with Docker Compose:</p>
+        <p>Pull the published Docker image.</p>
       </div>
-      <CodeBlock
-        code={
-          'git clone https://github.com/sqrzl/sqrzl-emulator.git\ncd sqrzl-emulator\ndocker compose up --build'
-        }
-      />
+      <CodeBlock code="docker pull ghcr.io/sqrzl/sqrzl:latest" />
       <p>
-        Published container images are also available from GHCR; their release
-        may lag main:
-      </p>
-      <CodeBlock code="docker pull ghcr.io/sqrzl/sqrzl-emulator:latest" />
-      <p>
-        Storage APIs are at <code>localhost:9000</code>; the admin UI is at{' '}
-        <code>localhost:9001</code>. The Compose setup enables authentication;
-        the quickstart lists its local credentials and health checks.
+        The <a href="docs/quick-start/">quickstart</a> shows how to run the
+        image, keep data between restarts, and connect the provider APIs, admin
+        UI, and MCP.
       </p>
     </Section>
   );

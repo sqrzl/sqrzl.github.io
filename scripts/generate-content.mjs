@@ -5,7 +5,7 @@ import { documents, markdown, markdownPath } from './site-html.mjs';
 
 const output = resolve('dist/static');
 const sections = [
-  '# Sqrzl documentation\n\nGenerated from the same pages as the website. The guides describe source builds; published images may lag main.',
+  '# Sqrzl documentation\n\nGenerated from the same pages as the website. The quickstart uses the published Docker image and includes a source-build option.',
 ];
 for (const page of documents(output)) {
   const content = markdown(page.content, page.base);

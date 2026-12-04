@@ -73,6 +73,21 @@ export default function GcsDocsFeature() {
           supported JSON and XML operations.
         </p>
       </DocSection>
+      <DocSection title="Uploads and data protection">
+        <p>
+          The JSON adapter supports selected resumable uploads and cancellation,
+          generation and metageneration preconditions, CRC32C, and bucket
+          retention and soft delete. Retention and soft-delete policy updates
+          are bounded by the provider compatibility matrix.
+        </p>
+        <p>
+          Bucket default KMS key names and per-upload key names are stored as
+          metadata, including <code>kmsKeyName</code> in JSON and
+          <code> x-goog-encryption-kms-key-name</code> in XML. Use
+          <a href="docs/vault/"> Google Cloud KMS emulation</a> for local
+          cryptographic calls.
+        </p>
+      </DocSection>
     </DocsLayout>
   );
 }
