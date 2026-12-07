@@ -19,7 +19,7 @@
     "@askrjs/logos": "^0.5.0",
     "@askrjs/lucide": "^0.5.1",
     "@askrjs/themes": "^0.5.1",
-    "@askrjs/ui": "^0.5.0"
+    "@askrjs/ui": "^0.5.1"
   },
   "devDependencies": {
     "@askrjs/cli": "^0.5.1",
