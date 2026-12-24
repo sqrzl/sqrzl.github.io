@@ -32,10 +32,8 @@ jobs:
         run: npm ci
       - name: Type check
         run: npm run type-check
-      - name: Lint
+      - name: Lint with Askr and Vite+
         run: npm run lint
-      - name: Analyze Askr source
-        run: npm run analyze
       - name: Audit dependencies
         run: npm audit --audit-level=moderate
       - name: Build pages and documentation mirrors

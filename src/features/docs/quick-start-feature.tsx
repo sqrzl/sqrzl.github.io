@@ -1,21 +1,22 @@
 import { DocSection } from '../../components/doc-section';
 import { DocsLayout } from '../../components/docs-layout';
+import { CodeBlock } from '../../components/ui/code-block';
 
 export default function QuickStartDocsFeature() {
   return (
     <DocsLayout
       current="quick-start"
       title="Quickstart"
-      description="Pull the published emulator, connect your tools, and check that the services are ready."
+      description="Run Sqrzl in Docker, connect your clients, and check the local services."
     >
-      <DocSection title="Run the published image">
-        <pre>
-          <code>{`docker pull ghcr.io/sqrzl/sqrzl:latest
+      <DocSection title="Run the Docker image">
+        <CodeBlock
+          code={`docker pull ghcr.io/sqrzl/sqrzl:latest
 docker run --rm -d --name sqrzl \\
   -p 127.0.0.1:9000:9000 -p 127.0.0.1:9001:9001 -p 127.0.0.1:2525:2525 \\
   -v sqrzl-blobs:/app/blobs \\
-  ghcr.io/sqrzl/sqrzl:latest`}</code>
-        </pre>
+  ghcr.io/sqrzl/sqrzl:latest`}
+        />
         <p>
           This runs Sqrzl on loopback with local access enabled and retains data
           in the <code>sqrzl-blobs</code> volume. To require signed provider
@@ -75,19 +76,19 @@ docker run --rm -d --name sqrzl \\
           Point SDKs at the provider listener. Connect MCP clients to{' '}
           <code>/mcp</code> without an access token in the default local setup.
         </p>
-        <pre>
-          <code>{`curl --fail http://localhost:9000/healthz
+        <CodeBlock
+          code={`curl --fail http://localhost:9000/healthz
 curl --fail http://localhost:9001/healthz
-docker logs sqrzl`}</code>
-        </pre>
+docker logs sqrzl`}
+        />
       </DocSection>
 
       <DocSection title="Use Docker Compose">
         <p>
           Use the published image in your own <code>compose.yaml</code>.
         </p>
-        <pre>
-          <code>{`services:
+        <CodeBlock
+          code={`services:
   sqrzl:
     image: ghcr.io/sqrzl/sqrzl:latest
     ports:
@@ -98,21 +99,21 @@ docker logs sqrzl`}</code>
       - sqrzl-blobs:/app/blobs
 
 volumes:
-  sqrzl-blobs:`}</code>
-        </pre>
-        <pre>
-          <code>{`docker compose pull
-docker compose up -d`}</code>
-        </pre>
+  sqrzl-blobs:`}
+        />
+        <CodeBlock
+          code={`docker compose pull
+docker compose up -d`}
+        />
       </DocSection>
 
       <DocSection title="Build from source">
         <p>Use the repository’s Compose file to run a source checkout.</p>
-        <pre>
-          <code>{`git clone https://github.com/sqrzl/sqrzl-emulator.git
+        <CodeBlock
+          code={`git clone https://github.com/sqrzl/sqrzl-emulator.git
 cd sqrzl-emulator
-docker compose up --build`}</code>
-        </pre>
+docker compose up --build`}
+        />
         <p>
           The repository Compose file enables provider authentication and admin
           sign-in with the local credentials <code>admin</code> and{' '}

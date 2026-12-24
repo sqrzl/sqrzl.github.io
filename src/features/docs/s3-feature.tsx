@@ -1,5 +1,6 @@
 import { DocSection } from '../../components/doc-section';
 import { DocsLayout } from '../../components/docs-layout';
+import { CodeBlock } from '../../components/ui/code-block';
 
 export default function S3DocsFeature() {
   return (
@@ -43,23 +44,23 @@ export default function S3DocsFeature() {
           Configure the SDK to use path-style S3 addressing and the same URL the
           browser will use, for example <code>http://s3.localhost:19090</code>.
           The signature includes the host and port. Make the name resolve from
-          your application container as well, for example with Docker Compose
-          <code> extra_hosts: ["s3.localhost:host-gateway"]</code> and a
-          <code> 19090:9000</code> port mapping.
+          your application container as well, for example with Docker Compose{' '}
+          <code>extra_hosts: ["s3.localhost:host-gateway"]</code> and a{' '}
+          <code>19090:9000</code> port mapping.
         </p>
-        <pre>
-          <code>{`SQRZL_S3_PATH_STYLE_ONLY=true
+        <CodeBlock
+          code={`SQRZL_S3_PATH_STYLE_ONLY=true
 SQRZL_BUCKET_LIST=uploads
-SQRZL_BUCKET_CORS_ORIGINS=http://localhost:5173`}</code>
-        </pre>
+SQRZL_BUCKET_CORS_ORIGINS=http://localhost:5173`}
+        />
         <p>
           For specific CORS rules, use <code>GET</code>, <code>PUT</code>, or{' '}
           <code>DELETE /admin/v1/buckets/uploads/cors</code> on the admin
           listener (port 9001 by default). Send a JSON object with a{' '}
           <code>rules</code> array when replacing the rules.
         </p>
-        <pre>
-          <code>{`{
+        <CodeBlock
+          code={`{
   "rules": [{
     "allowed_origins": ["http://localhost:5173"],
     "allowed_methods": ["GET", "PUT", "HEAD"],
@@ -67,8 +68,8 @@ SQRZL_BUCKET_CORS_ORIGINS=http://localhost:5173`}</code>
     "expose_headers": ["ETag"],
     "max_age_seconds": 300
   }]
-}`}</code>
-        </pre>
+}`}
+        />
         <p>
           Both the admin and S3 APIs read and write the same bucket CORS
           configuration.
@@ -77,13 +78,11 @@ SQRZL_BUCKET_CORS_ORIGINS=http://localhost:5173`}</code>
 
       <DocSection title="Python example">
         <p>Install boto3, then create a bucket and write an object:</p>
-        <pre>
-          <code>
-            {
-              'import boto3\nfrom botocore.config import Config\n\ns3 = boto3.client(\n    "s3",\n    endpoint_url="http://localhost:9000",\n    aws_access_key_id="admin",\n    aws_secret_access_key="sqrzl-secret",\n    region_name="us-east-1",\n    config=Config(signature_version="s3v4", s3={"addressing_style": "path"}),\n)\n\ns3.create_bucket(Bucket="example-bucket")\ns3.put_object(Bucket="example-bucket", Key="hello.txt", Body=b"hello")'
-            }
-          </code>
-        </pre>
+        <CodeBlock
+          code={
+            'import boto3\nfrom botocore.config import Config\n\ns3 = boto3.client(\n    "s3",\n    endpoint_url="http://localhost:9000",\n    aws_access_key_id="admin",\n    aws_secret_access_key="sqrzl-secret",\n    region_name="us-east-1",\n    config=Config(signature_version="s3v4", s3={"addressing_style": "path"}),\n)\n\ns3.create_bucket(Bucket="example-bucket")\ns3.put_object(Bucket="example-bucket", Key="hello.txt", Body=b"hello")'
+          }
+        />
       </DocSection>
 
       <DocSection title="Large uploads">
@@ -97,7 +96,7 @@ SQRZL_BUCKET_CORS_ORIGINS=http://localhost:5173`}</code>
           supported S3 operations.
         </p>
       </DocSection>
-      <DocSection title="Checksum and materialization boundaries">
+      <DocSection title="Checksums and full-object reads">
         <p>
           Direct PUT accepts selected native checksums. Default boto3 multipart
           part checksums are explicitly unsupported and return{' '}
@@ -124,8 +123,8 @@ SQRZL_BUCKET_CORS_ORIGINS=http://localhost:5173`}</code>
         <p>
           Use <code>x-amz-bucket-object-lock-enabled: true</code> when creating
           a bucket for retention and legal-hold tests. It enables versioning in
-          that bucket. The selected Object Lock writes require a valid
-          <code> Content-MD5</code> header. Server-side encryption headers model
+          that bucket. The selected Object Lock writes require a valid{' '}
+          <code>Content-MD5</code> header. Server-side encryption headers model
           selected S3 request contracts.
         </p>
       </DocSection>

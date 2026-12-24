@@ -7,38 +7,33 @@
     "dev": "vp dev",
     "build": "vp build && npm run generate && node scripts/generate-content.mjs",
     "generate": "askr ssg --config ./ssg.config.ts --output ./dist/static",
-    "analyze": "askr analyze --check",
     "preview": "vp preview --outDir dist/static",
     "type-check": "tsc --noEmit",
-    "lint": "vp lint .",
+    "lint": "vp lint . --deny-warnings",
     "fmt": "vp fmt .",
     "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
-    "@askrjs/askr": "^0.5.1",
-    "@askrjs/logos": "^0.5.0",
-    "@askrjs/lucide": "^0.5.1",
-    "@askrjs/themes": "^0.5.1",
-    "@askrjs/ui": "^0.5.0"
+    "@askrjs/askr": "^0.9.0",
+    "@askrjs/logos": "^0.9.0",
+    "@askrjs/lucide": "^0.9.0",
+    "@askrjs/themes": "^0.9.0",
+    "@askrjs/ui": "^0.9.0"
   },
   "devDependencies": {
-    "@askrjs/cli": "^0.5.1",
-    "@askrjs/vite": ">=0.5.0 <0.6.0",
-    "@types/node": "^26.6.6",
+    "@askrjs/cli": "^0.9.0",
+    "@askrjs/lint": "^0.9.0",
+    "@askrjs/vite": "^0.9.0",
+    "@types/node": "^26.6.12",
     "parse5": "^8.1.1",
-    "sharp": "^0.35.5",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2",
-    "vite-plus": "^1.6.0"
-  },
-  "overrides": {
-    "@npmcli/map-workspaces": {
-      "glob": "^14.0.6",
-      "minimatch": "^11.0.8"
-    }
+    "sharp": "^0.35.6",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.5000",
+    "vite-plus": "1.12.0"
   },
   "engines": {
-    "node": "^24.11.0 || >=26.0.0"
+    "node": ">=26.0.0"
   },
   "allowScripts": {
     "esbuild@0.28.2": true,

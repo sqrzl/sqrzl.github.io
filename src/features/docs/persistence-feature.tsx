@@ -1,5 +1,6 @@
 import { DocSection } from '../../components/doc-section';
 import { DocsLayout } from '../../components/docs-layout';
+import { CodeBlock } from '../../components/ui/code-block';
 
 export default function PersistenceDocsFeature() {
   return (
@@ -13,9 +14,7 @@ export default function PersistenceDocsFeature() {
           The Compose setup mounts a named volume at <code>/app/blobs</code>.
           Stop Sqrzl with:
         </p>
-        <pre>
-          <code>docker compose down --timeout 35</code>
-        </pre>
+        <CodeBlock code="docker compose down --timeout 35" />
         <p>
           The container stops and the volume stays in place. Start it again with{' '}
           <code>docker compose up</code> to use the same stored objects.
@@ -48,13 +47,11 @@ export default function PersistenceDocsFeature() {
           This removes Compose-managed volumes, including Sqrzl's stored
           objects:
         </p>
-        <pre>
-          <code>
-            {
-              'docker compose down --timeout 35 --volumes\ndocker compose up --build'
-            }
-          </code>
-        </pre>
+        <CodeBlock
+          code={
+            'docker compose down --timeout 35 --volumes\ndocker compose up --build'
+          }
+        />
         <p>
           Only use this for data you are ready to delete. If you use a bind
           mount, back up or clear its host directory yourself.

@@ -1,12 +1,13 @@
 import { DocSection } from '../../components/doc-section';
 import { DocsLayout } from '../../components/docs-layout';
+import { CodeBlock } from '../../components/ui/code-block';
 
 export default function GcsDocsFeature() {
   return (
     <DocsLayout
       current="gcs"
       title="Connect Google Cloud Storage"
-      description="Use the GCS JSON API endpoint and anonymous credentials for an open local instance."
+      description="Connect to the local JSON API and upload an object with the Google Cloud SDK."
     >
       <DocSection title="Connection settings">
         <dl class="settings-list">
@@ -29,16 +30,14 @@ export default function GcsDocsFeature() {
       </DocSection>
 
       <DocSection title="Python example">
-        <pre>
-          <code>
-            {
-              'from google.auth.credentials import AnonymousCredentials\nfrom google.cloud import storage\n\ngcs = storage.Client(\n    project="sqrzl",\n    credentials=AnonymousCredentials(),\n    client_options={"api_endpoint": "http://localhost:9000"},\n)\nbucket = gcs.bucket("example-bucket")\nbucket.create()\nbucket.blob("hello.txt").upload_from_string("hello")'
-            }
-          </code>
-        </pre>
+        <CodeBlock
+          code={
+            'from google.auth.credentials import AnonymousCredentials\nfrom google.cloud import storage\n\ngcs = storage.Client(\n    project="sqrzl",\n    credentials=AnonymousCredentials(),\n    client_options={"api_endpoint": "http://localhost:9000"},\n)\nbucket = gcs.bucket("example-bucket")\nbucket.create()\nbucket.blob("hello.txt").upload_from_string("hello")'
+          }
+        />
       </DocSection>
 
-      <DocSection title="Authentication and gzip boundaries">
+      <DocSection title="Authentication and gzip support">
         <p>
           Authenticated JSON workflows can use the configured local secret as a
           bearer convenience token. This is not Google OAuth. A configured HMAC
@@ -82,9 +81,9 @@ export default function GcsDocsFeature() {
         </p>
         <p>
           Bucket default KMS key names and per-upload key names are stored as
-          metadata, including <code>kmsKeyName</code> in JSON and
-          <code> x-goog-encryption-kms-key-name</code> in XML. Use
-          <a href="docs/vault/"> Google Cloud KMS emulation</a> for local
+          metadata, including <code>kmsKeyName</code> in JSON and{' '}
+          <code>x-goog-encryption-kms-key-name</code> in XML. Use{' '}
+          <a href="docs/vault/">Google Cloud KMS emulation</a> for local
           cryptographic calls.
         </p>
       </DocSection>

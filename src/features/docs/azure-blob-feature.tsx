@@ -1,12 +1,13 @@
 import { DocSection } from '../../components/doc-section';
 import { DocsLayout } from '../../components/docs-layout';
+import { CodeBlock } from '../../components/ui/code-block';
 
 export default function AzureBlobDocsFeature() {
   return (
     <DocsLayout
       current="azure-blob"
       title="Connect Azure Blob Storage"
-      description="Use the local account URL with an Azure Blob Storage SDK."
+      description="Configure the local account URL and upload a blob with the Azure SDK."
     >
       <DocSection title="Connection settings">
         <dl class="settings-list">
@@ -37,13 +38,11 @@ export default function AzureBlobDocsFeature() {
       </DocSection>
 
       <DocSection title="Python example">
-        <pre>
-          <code>
-            {
-              'from azure.storage.blob import BlobServiceClient\n\nservice = BlobServiceClient(\n    account_url="http://localhost:9000/devstoreaccount1",\n    credential=None,\n)\ncontainer = service.create_container("example-container")\ncontainer.upload_blob("hello.txt", b"hello")'
-            }
-          </code>
-        </pre>
+        <CodeBlock
+          code={
+            'from azure.storage.blob import BlobServiceClient\n\nservice = BlobServiceClient(\n    account_url="http://localhost:9000/devstoreaccount1",\n    credential=None,\n)\ncontainer = service.create_container("example-container")\ncontainer.upload_blob("hello.txt", b"hello")'
+          }
+        />
       </DocSection>
 
       <DocSection title="Account credentials">
@@ -62,8 +61,8 @@ export default function AzureBlobDocsFeature() {
         <p>
           Test selected block, append, and page blob operations, blob and
           container leases, snapshots, versions, and immutability. Create a
-          container with <code>x-sqrzl-azure-versioning-enabled: true</code> or
-          <code> x-sqrzl-azure-soft-delete-days</code> for local history tests.
+          container with <code>x-sqrzl-azure-versioning-enabled: true</code> or{' '}
+          <code>x-sqrzl-azure-soft-delete-days</code> for local history tests.
           Use <code>versionid</code> to select a version.
         </p>
         <p>

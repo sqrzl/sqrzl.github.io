@@ -4,13 +4,14 @@ import { DocsLayout } from '../../components/docs-layout';
 export default function EmailAndMessagingDocsFeature() {
   return (
     <DocsLayout
+      current="email-and-messaging"
       title="Email and messaging"
-      description="Choose a focused guide for connecting a mail or text client to Sqrzl."
+      description="Capture test emails or simulate text messages and delivery updates."
     >
       <DocSection title="Email">
         <p>
-          Learn how to connect SMTP, SendGrid, Amazon SES, or Azure Communication
-          Services Email and inspect captured messages.
+          Learn how to connect SMTP, SendGrid, Amazon SES, or Azure
+          Communication Services Email and inspect captured messages.
         </p>
         <p>
           <a href="docs/email/">Read the email guide</a>

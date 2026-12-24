@@ -1,5 +1,6 @@
 import { DocSection } from '../../components/doc-section';
 import { DocsLayout } from '../../components/docs-layout';
+import { CodeBlock } from '../../components/ui/code-block';
 
 export default function SmsDocsFeature() {
   return (
@@ -30,38 +31,40 @@ export default function SmsDocsFeature() {
           </thead>
           <tbody>
             <tr>
-              <td>Twilio</td>
-              <td>
+              <th scope="row">Twilio</th>
+              <td data-label="Local entry point">
                 <code>http://localhost:9000</code>
               </td>
-              <td>
+              <td data-label="Supported send operation">
                 <code>
                   POST /2010-04-01/Accounts/{'{AccountSid}'}/Messages.json
                 </code>
               </td>
             </tr>
             <tr>
-              <td>Amazon SNS</td>
-              <td>
+              <th scope="row">Amazon SNS</th>
+              <td data-label="Local entry point">
                 <code>http://localhost:9000</code>
               </td>
-              <td>Query API Publish with a direct phone number.</td>
+              <td data-label="Supported send operation">
+                Query API Publish with a direct phone number.
+              </td>
             </tr>
             <tr>
-              <td>AWS End User Messaging SMS Voice v2</td>
-              <td>
+              <th scope="row">AWS End User Messaging SMS Voice v2</th>
+              <td data-label="Local entry point">
                 <code>http://localhost:9000</code>
               </td>
-              <td>
+              <td data-label="Supported send operation">
                 <code>SendTextMessage</code> and <code>SendMediaMessage</code>.
               </td>
             </tr>
             <tr>
-              <td>Azure Communication Services SMS</td>
-              <td>
+              <th scope="row">Azure Communication Services SMS</th>
+              <td data-label="Local entry point">
                 <code>http://localhost:9000</code>
               </td>
-              <td>
+              <td data-label="Supported send operation">
                 <code>POST /sms?api-version=...</code> with one or more
                 recipients.
               </td>
@@ -72,9 +75,8 @@ export default function SmsDocsFeature() {
 
       <DocSection title="Connect an SDK">
         <h3>Twilio</h3>
-        <pre>
-          <code>
-            {`import os
+        <CodeBlock
+          code={`import os
 import twilio
 
 client = twilio.Client(
@@ -87,8 +89,7 @@ message = client.messages.create(
     from_="+15550001000",
     body="Local Sqrzl test",
 )`}
-          </code>
-        </pre>
+        />
         <p>
           Configure both <code>TWILIO_ACCOUNT_SID</code> and{' '}
           <code>TWILIO_AUTH_TOKEN</code> on Sqrzl to require Basic
@@ -96,9 +97,8 @@ message = client.messages.create(
         </p>
 
         <h3>Amazon SNS</h3>
-        <pre>
-          <code>
-            {`import boto3
+        <CodeBlock
+          code={`import boto3
 
 client = boto3.client(
     "sns",
@@ -111,13 +111,11 @@ client.publish(
     PhoneNumber="+15550001002",
     Message="Local Sqrzl test",
 )`}
-          </code>
-        </pre>
+        />
 
         <h3>AWS End User Messaging SMS Voice v2</h3>
-        <pre>
-          <code>
-            {`import boto3
+        <CodeBlock
+          code={`import boto3
 
 client = boto3.client(
     "pinpoint-sms-voice-v2",
@@ -132,8 +130,7 @@ client.send_text_message(
     MessageBody="Local Sqrzl test",
     MessageType="TRANSACTIONAL",
 )`}
-          </code>
-        </pre>
+        />
         <p>
           The v2 adapter also supports <code>send_media_message</code> with an
           optional S3 media URI, plus <code>DryRun</code> validation without
@@ -141,9 +138,8 @@ client.send_text_message(
         </p>
 
         <h3>Azure Communication Services SMS</h3>
-        <pre>
-          <code>
-            {`import base64
+        <CodeBlock
+          code={`import base64
 from azure.communication.sms import SmsClient
 from azure.core.pipeline.transport import RequestsTransport
 
@@ -167,8 +163,7 @@ client.send(
     message="Local Sqrzl test",
     enable_delivery_report=True,
 )`}
-          </code>
-        </pre>
+        />
         <p>
           The ACS SDK normalizes its endpoint to HTTPS. This transport rewrites
           the signed request to the emulator's local HTTP listener. Set{' '}
@@ -194,7 +189,7 @@ client.send(
         <p>
           The checked-in Compose file sets generic credentials to{' '}
           <code>admin</code> and <code>sqrzl-secret</code>. See{' '}
-          <a href="docs/configuration/">configuration</a> to change them.
+          <a href="docs/configuration/">Configuration</a> to change them.
         </p>
       </DocSection>
 
@@ -280,7 +275,7 @@ client.send(
           Oversized requests receive a provider-shaped <code>413</code> and
           create no partial captures. This capture limit is separate from the
           request-body setting; see{' '}
-          <a href="docs/configuration/">configuration</a> for that setting.
+          <a href="docs/configuration/">Configuration</a> for that setting.
         </p>
       </DocSection>
     </DocsLayout>

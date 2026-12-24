@@ -12,85 +12,20 @@ import {
   SheetTrigger,
 } from '@askrjs/themes/sheet';
 
+import { guideGroups } from './docs-navigation';
 import { Section } from './ui/section';
 
-const sections = [
-  {
-    title: 'Getting started',
-    pages: [
-      { key: 'quick-start', label: 'Quickstart', href: 'docs/quick-start/' },
-    ],
-  },
-  {
-    title: 'Client integrations',
-    pages: [
-      { key: 'admin', label: 'Admin UI and HTTP API', href: 'docs/admin/' },
-      { key: 'mcp', label: 'Model Context Protocol', href: 'docs/mcp/' },
-      { key: 'vault', label: 'Keys and secrets', href: 'docs/vault/' },
-    ],
-  },
-  {
-    title: 'Storage APIs',
-    pages: [
-      { key: 's3', label: 'Amazon S3', href: 'docs/s3/' },
-      {
-        key: 'azure-blob',
-        label: 'Azure Blob Storage',
-        href: 'docs/azure-blob/',
-      },
-      { key: 'gcs', label: 'Google Cloud Storage', href: 'docs/gcs/' },
-      { key: 'oci', label: 'OCI Object Storage', href: 'docs/oci/' },
-    ],
-  },
-  {
-    title: 'Running Sqrzl',
-    pages: [
-      {
-        key: 'configuration',
-        label: 'Configuration',
-        href: 'docs/configuration/',
-      },
-      {
-        key: 'persistence',
-        label: 'Data and reset',
-        href: 'docs/persistence/',
-      },
-      {
-        key: 'runtime',
-        label: 'Runtime and diagnostics',
-        href: 'docs/runtime/',
-      },
-    ],
-  },
-  {
-    title: 'Email and SMS',
-    pages: [
-      {
-        key: 'email',
-        label: 'Email',
-        href: 'docs/email/',
-      },
-      {
-        key: 'sms',
-        label: 'SMS and MMS',
-        href: 'docs/sms/',
-      },
-      {
-        key: 'compatibility',
-        label: 'Compatibility',
-        href: 'docs/compatibility/',
-      },
-    ],
-  },
-];
-
-function DocsNavigation({ current }: { current?: string }) {
+function DocsNavigation({ current }: { readonly current?: string }) {
   return (
     <>
-      <a class="docs-home-link" href="docs/">
+      <a
+        class="docs-home-link"
+        href="docs/"
+        aria-current={current === undefined ? 'page' : undefined}
+      >
         All documentation
       </a>
-      <For each={sections} by={(section) => section.title}>
+      <For each={guideGroups} by={(section) => section.title}>
         {(section) => (
           <Section className="docs-nav-section">
             <h2>{section.title}</h2>
@@ -115,7 +50,7 @@ function DocsNavigation({ current }: { current?: string }) {
   );
 }
 
-export function DocsSidebar({ current }: { current?: string }) {
+export function DocsSidebar({ current }: { readonly current?: string }) {
   return (
     <Aside className="docs-sidebar" aria-label="Documentation">
       <nav class="docs-desktop-navigation" aria-label="Documentation pages">

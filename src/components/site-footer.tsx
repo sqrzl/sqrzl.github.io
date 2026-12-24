@@ -18,13 +18,14 @@ export function SiteFooter() {
           </FooterLink>
         </div>
         <a
-          class="icon-link"
+          class="nav-link"
           href="https://github.com/sqrzl/sqrzl-emulator"
           target="_blank"
           rel="noreferrer"
           aria-label="Sqrzl source code and releases on GitHub"
         >
           <GitHubLogo size={18} aria-hidden="true" />
+          GitHub
         </a>
       </div>
     </Footer>

@@ -8,15 +8,22 @@ import test from 'node:test';
 const require = createRequire(import.meta.url);
 const cliRequire = createRequire(require.resolve('@askrjs/cli/package.json'));
 const configRequire = createRequire(cliRequire.resolve('@npmcli/config'));
-const mapWorkspaces = configRequire('@npmcli/map-workspaces');
+const mapWorkspaces =
+  /** @type {(options: {readonly cwd: string, readonly pkg: {readonly workspaces: readonly string[]}}) => Promise<Map<string, string>>} */
+  (configRequire('@npmcli/map-workspaces'));
 const workspaceRequire = createRequire(
   configRequire.resolve('@npmcli/map-workspaces')
 );
-const { glob } = workspaceRequire('glob');
+const { glob } =
+  /** @type {typeof import('glob')} */
+  (workspaceRequire('glob'));
 
+/** @param {import('node:test').TestContext} t */
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), 'sqrzl-workspaces-'));
-  t.after(() => rmSync(root, { recursive: true, force: true }));
+  t.after(() => {
+    rmSync(root, { recursive: true, force: true });
+  });
   for (const name of ['alpha', 'beta', 'excluded']) {
     const directory = join(root, 'packages', name);
     mkdirSync(directory, { recursive: true });
@@ -28,27 +35,29 @@ function fixture(t) {
   return root;
 }
 
-test('patched workspace globs preserve exclusions and explicit reinclusion', async (t) => {
+void test('workspace globs preserve exclusions and explicit reinclusion', async (t) => {
   const root = fixture(t);
   const selected = await mapWorkspaces({
     cwd: root,
     pkg: { workspaces: ['packages/*', '!packages/excluded'] },
   });
-  assert.deepEqual([...selected.keys()].sort(), ['alpha', 'beta']);
+  assert.deepEqual(
+    [...selected.keys()].sort((a, b) => a.localeCompare(b)),
+    ['alpha', 'beta']
+  );
   const reincluded = await mapWorkspaces({
     cwd: root,
     pkg: {
       workspaces: ['packages/*', '!packages/excluded', 'packages/excluded'],
     },
   });
-  assert.deepEqual([...reincluded.keys()].sort(), [
-    'alpha',
-    'beta',
-    'excluded',
-  ]);
+  assert.deepEqual(
+    [...reincluded.keys()].sort((a, b) => a.localeCompare(b)),
+    ['alpha', 'beta', 'excluded']
+  );
 });
 
-test('an already cancelled glob does not produce workspace results', async (t) => {
+void test('an already cancelled glob does not produce workspace results', async (t) => {
   const root = fixture(t);
   const controller = new AbortController();
   controller.abort();
