@@ -9,10 +9,9 @@ export function SiteFooter() {
           <span>Sqrzl Emulator</span>
           <span aria-hidden="true">·</span>
           <FooterLink
-            href="https://github.com/askrjs/askr"
+            href="https://askrjs.com"
             target="_blank"
             rel="noreferrer"
-            aria-label="Askr on GitHub"
           >
             Built with Askr
           </FooterLink>

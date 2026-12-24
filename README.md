@@ -8,7 +8,7 @@ The site is built with Askr and Vite Plus. Askr provides the JSX runtime and
 route registry; the Askr CLI generates deployable pages from that shared
 registry. Vite Plus (`vp`) runs the development server and builds the browser
 assets. The visual foundation and shared UI patterns come from
-[`@askrjs/themes`](https://github.com/askrjs/askr-themes), with the site's
+[`@askrjs/themes`](https://askrjs.com), with the site's
 warm neutral palette and compact geometry applied through Askr token overrides.
 
 ## Develop locally
