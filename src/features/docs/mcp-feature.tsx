@@ -1,12 +1,13 @@
 import { DocSection } from '../../components/doc-section';
 import { DocsLayout } from '../../components/docs-layout';
+import { CodeBlock } from '../../components/ui/code-block';
 
 export default function McpDocsFeature() {
   return (
     <DocsLayout
       current="mcp"
       title="Connect an MCP client"
-      description="Use Sqrzl's standard Model Context Protocol server over Streamable HTTP."
+      description="Connect over Streamable HTTP to discover tools, inspect resources, and configure OAuth."
     >
       <DocSection title="Connect to Sqrzl">
         <dl class="settings-list">
@@ -30,11 +31,11 @@ export default function McpDocsFeature() {
           connection needs neither a bearer token nor an admin session cookie.
           To check the endpoint directly, send an initialization request.
         </p>
-        <pre>
-          <code>{`curl --fail-with-body -i http://localhost:9001/mcp \
-  -H 'Accept: application/json, text/event-stream' \
-  --json '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"sqrzl-local","version":"1.0"}}}'`}</code>
-        </pre>
+        <CodeBlock
+          code={`curl --fail-with-body -i http://localhost:9001/mcp \\
+  -H 'Accept: application/json, text/event-stream' \\
+  --json '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"sqrzl-local","version":"1.0"}}}'`}
+        />
         <p>
           The endpoint shares the <a href="docs/admin/">admin listener</a>. Use
           its mapped port if it differs from <code>9001</code>. MCP clients
@@ -178,13 +179,11 @@ export default function McpDocsFeature() {
           resource-server values. Replace the example URLs and claim values with
           your authorization server’s configuration.
         </p>
-        <pre>
-          <code>
-            {
-              'SQRZL_MCP_AUTH_ENABLED=true\nSQRZL_MCP_RESOURCE_URL=https://sqrzl.example/mcp\nSQRZL_MCP_AUTHORIZATION_SERVER=https://auth.example\nSQRZL_MCP_ISSUER=https://auth.example/\nSQRZL_MCP_AUDIENCE=https://sqrzl.example/mcp\nSQRZL_MCP_JWKS_URL=https://auth.example/.well-known/jwks.json'
-            }
-          </code>
-        </pre>
+        <CodeBlock
+          code={
+            'SQRZL_MCP_AUTH_ENABLED=true\nSQRZL_MCP_RESOURCE_URL=https://sqrzl.example/mcp\nSQRZL_MCP_AUTHORIZATION_SERVER=https://auth.example\nSQRZL_MCP_ISSUER=https://auth.example/\nSQRZL_MCP_AUDIENCE=https://sqrzl.example/mcp\nSQRZL_MCP_JWKS_URL=https://auth.example/.well-known/jwks.json'
+          }
+        />
         <p>
           <code>SQRZL_MCP_RESOURCE_URL</code> must be an absolute URL whose path
           is exactly <code>/mcp</code>. The resource and authorization-server

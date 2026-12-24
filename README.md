@@ -13,7 +13,7 @@ warm neutral palette and compact geometry applied through Askr token overrides.
 
 ## Develop locally
 
-Requirements: Node.js 24.11+ (24.x) or Node.js 26+ and npm. CI uses Node 26.
+Requirements: Node.js 26 or later and npm. CI uses Node 26.
 
 ```sh
 npm ci
@@ -31,9 +31,8 @@ Useful commands:
 | `npm run generate`   | Run `askr ssg` using the shared route registry and client assets.                                            |
 | `npm run preview`    | Preview the generated site from `dist/static`.                                                               |
 | `npm test`           | Check generated routes, links, code examples, content contracts and workspace discovery. Run after building. |
-| `npm run analyze`    | Run Askr's read-only source analysis.                                                                        |
 | `npm run type-check` | Check TypeScript types.                                                                                      |
-| `npm run lint`       | Run Vite Plus linting.                                                                                       |
+| `npm run lint`       | Run the full Askr preset and type-aware Vite Plus linting with pedantic rules. Warnings fail the check.      |
 | `npm run fmt`        | Format the project.                                                                                          |
 
 ## Project structure
@@ -76,20 +75,12 @@ source of page rendering and navigation.
 [`sqrzl/sqrzl.github.io`](https://github.com/sqrzl/sqrzl.github.io) is the
 canonical source repository and publishes the site at the root domain. Push to
 its `main` branch to deploy. Its `.github/workflows/pages.yml` validates pull requests without deploying them.
-Type checking, linting, Askr analysis, dependency audit, a full build and generated
+Type checking, linting, dependency audit, a full build and generated
 content/tooling checks must pass before main publishes `dist/static`. After
 deployment, a bounded smoke check verifies the clean source identity in
 `build-info.json` and current HTML, Markdown and full-text content on the public
 site. The framework generates `404.html`; its root base URL keeps assets and
 recovery links working for unknown nested paths.
 
-## Tooling dependency overrides
-
-The current `@npmcli/map-workspaces` release, reached through the Askr CLI,
-constrains `glob` and `minimatch` below their security fixes. Overrides are scoped
-to that package and select patched glob 14 and minimatch 11 releases. Regression
-tests exercise workspace exclusions/reinclusion and cancellation through the
-actual consumer, alongside the real Askr commands. Remove these overrides when
-the parent supports patched ranges. The audit gate checks moderate and higher
-findings. References: [glob advisory](https://github.com/advisories/GHSA-3g3m-2fjr-6pw4)
-and [minimatch advisory](https://github.com/advisories/GHSA-g3hv-75wg-m249).
+The workspace tests exercise exclusions, explicit reinclusion and cancellation
+through the Askr CLI's `@npmcli/map-workspaces` dependency.

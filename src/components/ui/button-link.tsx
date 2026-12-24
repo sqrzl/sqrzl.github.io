@@ -1,9 +1,9 @@
 import { Button } from '@askrjs/themes/button';
 
 type ButtonLinkProps = {
-  href: string;
-  variant?: 'primary' | 'link';
-  children?: unknown;
+  readonly href: string;
+  readonly variant?: 'primary' | 'link';
+  readonly children?: unknown;
 };
 
 export function ButtonLink({

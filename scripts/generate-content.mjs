@@ -18,6 +18,7 @@ writeFileSync(
   resolve(output, 'llms-full.txt'),
   `${sections.join('\n\n---\n\n')}\n`
 );
+/** @param {readonly string[]} args */
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
 writeFileSync(
   resolve(output, 'build-info.json'),

@@ -1,6 +1,7 @@
 import { For } from '@askrjs/askr/control';
 import { DocSection } from '../../components/doc-section';
 import { DocsLayout } from '../../components/docs-layout';
+import { CodeBlock } from '../../components/ui/code-block';
 
 const limits = [
   ['SQRZL_MAX_CONNECTIONS', '128', 'Shared API, UI and SMTP connection cap.'],
@@ -25,14 +26,14 @@ const limits = [
     '30000 (30 seconds)',
     'One shutdown deadline across listeners.',
   ],
-];
+] as const;
 
 export default function RuntimeDocsFeature() {
   return (
     <DocsLayout
       current="runtime"
       title="Runtime and diagnostics"
-      description="Bound concurrent work, stop gracefully, and inspect local readiness."
+      description="Set concurrency limits, check readiness, and shut down Sqrzl gracefully."
     >
       <DocSection title="Admission limits">
         <dl class="settings-list">
@@ -79,8 +80,8 @@ export default function RuntimeDocsFeature() {
           from your application. The SDK sends its usual request headers. This
           example throttles the next SES send to one test recipient.
         </p>
-        <pre>
-          <code>{`POST /admin/v1/failpoints
+        <CodeBlock
+          code={`POST /admin/v1/failpoints
 Content-Type: application/json
 
 {
@@ -89,12 +90,12 @@ Content-Type: application/json
   "match": {"recipient": "retry@example.test"},
   "failure": "TooManyRequests",
   "times": 1
-}`}</code>
-        </pre>
+}`}
+        />
         <p>
           Omit <code>operation</code> for any supported request on the provider.
-          Use <code>bucket</code> and <code>key_prefix</code> to filter S3, or
-          <code> recipient</code> for SES and Twilio message sends. The first
+          Use <code>bucket</code> and <code>key_prefix</code> to filter S3, or{' '}
+          <code>recipient</code> for SES and Twilio message sends. The first
           matching rule with remaining uses applies. Set <code>times</code> to{' '}
           <code>"until_cleared"</code> for a persistent rule within the process.
         </p>
@@ -110,8 +111,8 @@ Content-Type: application/json
       </DocSection>
       <DocSection title="Inject a fault through request headers">
         <p>
-          S3, Azure Blob, GCS JSON and XML, and OCI Object Storage also accept
-          <code> x-sqrzl-failpoint</code> directly on a request. Use this path
+          S3, Azure Blob, GCS JSON and XML, and OCI Object Storage also accept{' '}
+          <code>x-sqrzl-failpoint</code> directly on a request. Use this path
           when the test controls the request headers.
         </p>
         <p>
@@ -130,9 +131,7 @@ Content-Type: application/json
         </p>
       </DocSection>
       <DocSection title="Stop gracefully">
-        <pre>
-          <code>docker compose down --timeout 35</code>
-        </pre>
+        <CodeBlock code="docker compose down --timeout 35" />
         <p>
           SIGINT and SIGTERM stop new admission. Admitted uploads, SMTP DATA and
           callbacks can finish against one shared deadline; idle SMTP sessions
@@ -149,13 +148,11 @@ Content-Type: application/json
         </p>
       </DocSection>
       <DocSection title="Readiness and metrics">
-        <pre>
-          <code>
-            {
-              'curl --fail http://localhost:9000/healthz\ncurl --fail http://localhost:9001/healthz'
-            }
-          </code>
-        </pre>
+        <CodeBlock
+          code={
+            'curl --fail http://localhost:9000/healthz\ncurl --fail http://localhost:9001/healthz'
+          }
+        />
         <p>
           Health reports blob, mail and SMS readability, authentication modes,
           admission counts and limits, MCP sessions and draining state. An

@@ -1,8 +1,8 @@
 import { Section } from './ui/section';
 
 type DocSectionProps = {
-  title: string;
-  children?: unknown;
+  readonly title: string;
+  readonly children?: unknown;
 };
 
 export function DocSection({ title, children }: DocSectionProps) {

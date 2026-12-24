@@ -11,7 +11,7 @@ const sqrzlLogo = image(new URL('../assets/sqrzl-logo.png', import.meta.url), {
 
 export function SiteHeader() {
   const path = currentRoute().path;
-  const skipTarget = `${path === '/' ? '/' : `${path.replace(/\/+$/, '')}/`}#content`;
+  const skipTarget = `${path === '/' ? '/' : `${path.replace(/\/+$/u, '')}/`}#content`;
 
   return (
     <>
@@ -25,23 +25,29 @@ export function SiteHeader() {
         >
           <NavBrand>
             <a class="brand" href="/" aria-label="Sqrzl home">
-              <Image image={sqrzlLogo} class="brand-logo" sizes="32px" alt="" />
+              <Image image={sqrzlLogo} class="brand-logo" sizes="40px" alt="" />
               <span class="brand-name">Sqrzl</span>
               <span class="brand-description">Local service emulator</span>
             </a>
           </NavBrand>
           <NavGroup align="end">
-            <a class="icon-link" href="/docs/" aria-label="Documentation">
+            <a
+              class="nav-link"
+              href="/docs/"
+              aria-current={path.startsWith('/docs') ? 'location' : undefined}
+            >
               <BookOpenIcon size={18} aria-hidden="true" />
+              Docs
             </a>
             <a
-              class="icon-link"
+              class="nav-link"
               href="https://github.com/sqrzl/sqrzl-emulator"
               target="_blank"
               rel="noreferrer"
               aria-label="Sqrzl on GitHub"
             >
               <GitHubLogo size={18} aria-hidden="true" />
+              GitHub
             </a>
           </NavGroup>
         </Navbar>

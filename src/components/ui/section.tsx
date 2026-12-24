@@ -1,10 +1,10 @@
 import { Section as ThemeSection } from '@askrjs/themes/section';
 
 type SectionProps = {
-  className?: string;
-  ariaLabel?: string;
-  ariaLabelledBy?: string;
-  children?: unknown;
+  readonly className?: string;
+  readonly ariaLabel?: string;
+  readonly ariaLabelledBy?: string;
+  readonly children?: unknown;
 };
 
 export function Section({

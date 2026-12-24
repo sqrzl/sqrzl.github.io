@@ -1,24 +1,29 @@
 import { For } from '@askrjs/askr/control';
+import { ArrowRightIcon } from '@askrjs/lucide';
 
-type Guide = {
-  href: string;
-  title: string;
-  description: string;
-};
+import { guideGroups } from './docs-navigation';
 
-export function GuideList({ guides }: { guides: Guide[] }) {
+export function GuideList() {
   return (
-    <ul class="guide-list">
-      <For each={guides} by={(guide) => guide.href}>
-        {(guide) => (
-          <li>
-            <h2>
-              <a href={guide.href}>{guide.title}</a>
-            </h2>
-            <p>{guide.description}</p>
-          </li>
-        )}
-      </For>
-    </ul>
+    <For each={guideGroups} by={(group) => group.title}>
+      {(group) => (
+        <section class="guide-group">
+          <h2>{group.title}</h2>
+          <ul class="guide-list">
+            <For each={group.pages} by={(guide) => guide.key}>
+              {(guide) => (
+                <li>
+                  <a href={guide.href}>
+                    <h3>{guide.label}</h3>
+                    <p>{guide.description}</p>
+                    <ArrowRightIcon size={18} aria-hidden="true" />
+                  </a>
+                </li>
+              )}
+            </For>
+          </ul>
+        </section>
+      )}
+    </For>
   );
 }

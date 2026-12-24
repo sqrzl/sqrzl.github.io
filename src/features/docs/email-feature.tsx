@@ -1,5 +1,6 @@
 import { DocSection } from '../../components/doc-section';
 import { DocsLayout } from '../../components/docs-layout';
+import { CodeBlock } from '../../components/ui/code-block';
 
 export default function EmailDocsFeature() {
   return (
@@ -28,36 +29,40 @@ export default function EmailDocsFeature() {
           </thead>
           <tbody>
             <tr>
-              <td>SMTP</td>
-              <td>
+              <th scope="row">SMTP</th>
+              <td data-label="Local endpoint">
                 <code>localhost:2525</code>
               </td>
-              <td>Applications that send mail through an SMTP client.</td>
+              <td data-label="Use it for">
+                Applications that send mail through an SMTP client.
+              </td>
             </tr>
             <tr>
-              <td>SendGrid Mail Send v3</td>
-              <td>
+              <th scope="row">SendGrid Mail Send v3</th>
+              <td data-label="Local endpoint">
                 <code>http://localhost:9000</code>
               </td>
-              <td>
+              <td data-label="Use it for">
                 SendGrid SDKs and requests to <code>/v3/mail/send</code>.
               </td>
             </tr>
             <tr>
-              <td>Amazon SES v2</td>
-              <td>
+              <th scope="row">Amazon SES v2</th>
+              <td data-label="Local endpoint">
                 <code>http://localhost:9000</code>
               </td>
-              <td>
+              <td data-label="Use it for">
                 SES v2 <code>SendEmail</code> with simple content.
               </td>
             </tr>
             <tr>
-              <td>Azure Communication Services Email</td>
-              <td>
+              <th scope="row">Azure Communication Services Email</th>
+              <td data-label="Local endpoint">
                 <code>http://localhost:9000</code>
               </td>
-              <td>ACS Email send and operation polling.</td>
+              <td data-label="Use it for">
+                ACS Email send and operation polling.
+              </td>
             </tr>
           </tbody>
         </table>
@@ -69,9 +74,8 @@ export default function EmailDocsFeature() {
 
       <DocSection title="Connect an SDK">
         <h3>SMTP with Python</h3>
-        <pre>
-          <code>
-            {`import smtplib
+        <CodeBlock
+          code={`import smtplib
 from email.message import EmailMessage
 
 message = EmailMessage()
@@ -82,17 +86,15 @@ message.set_content("This message is captured locally.")
 
 with smtplib.SMTP("127.0.0.1", 2525, timeout=5) as client:
     client.send_message(message)`}
-          </code>
-        </pre>
+        />
         <p>
           SMTP is plaintext and accepts strict angle-bracket envelope paths. Use
           a client that does not require SMTP AUTH or STARTTLS.
         </p>
 
         <h3>SendGrid</h3>
-        <pre>
-          <code>
-            {`import sendgrid
+        <CodeBlock
+          code={`import sendgrid
 from sendgrid.helpers.mail import Mail
 
 client = sendgrid.SendGridAPIClient(api_key="local-key")
@@ -104,8 +106,7 @@ message = Mail(
     plain_text_content="This message is captured locally.",
 )
 response = client.send(message)`}
-          </code>
-        </pre>
+        />
         <p>
           If <code>SENDGRID_API_KEY</code> is set on Sqrzl, pass the same key to
           the SDK. If it is unset, the adapter does not require a SendGrid
@@ -113,9 +114,8 @@ response = client.send(message)`}
         </p>
 
         <h3>Amazon SES v2</h3>
-        <pre>
-          <code>
-            {`import boto3
+        <CodeBlock
+          code={`import boto3
 from botocore.config import Config
 
 client = boto3.client(
@@ -134,17 +134,15 @@ client.send_email(
         "Body": {"Text": {"Data": "This message is captured locally."}},
     }},
 )`}
-          </code>
-        </pre>
+        />
         <p>
           The credentials above match the checked-in Compose defaults. Use the
           values configured for your local instance if you changed them.
         </p>
 
         <h3>Azure Communication Services Email</h3>
-        <pre>
-          <code>
-            {`import base64
+        <CodeBlock
+          code={`import base64
 from azure.communication.email import EmailClient
 from azure.core.pipeline.transport import RequestsTransport
 
@@ -172,8 +170,7 @@ poller = client.begin_send({
     },
 })
 poller.result(timeout=10)`}
-          </code>
-        </pre>
+        />
         <p>
           Configure <code>ACS_CONNECTION_STRING</code> on Sqrzl with the same
           base64 access key. This transport adapts the official SDK to the
@@ -222,7 +219,7 @@ poller.result(timeout=10)`}
         </table>
         <p>
           SES requests use SigV4. SMTP has no authentication. See{' '}
-          <a href="docs/configuration/">configuration</a> for the complete
+          <a href="docs/configuration/">Configuration</a> for the complete
           environment settings.
         </p>
       </DocSection>
@@ -277,12 +274,12 @@ poller.result(timeout=10)`}
           configure the destination through the admin listener. For example,
           send this request to port 9001 after signing in if required.
         </p>
-        <pre>
-          <code>{`PUT /admin/v1/ses-event-destinations/order-mail
+        <CodeBlock
+          code={`PUT /admin/v1/ses-event-destinations/order-mail
 Content-Type: application/json
 
-{"queue":"mail-events","event_types":["Delivery","Bounce","Complaint"]}`}</code>
-        </pre>
+{"queue":"mail-events","event_types":["Delivery","Bounce","Complaint"]}`}
+        />
         <ol>
           <li>
             Send through SES with <code>ConfigurationSetName</code> set to{' '}
@@ -367,7 +364,7 @@ Content-Type: application/json
         <p>
           Oversized HTTP requests receive a provider-shaped <code>413</code>;
           SMTP returns <code>552</code>. Rejected requests do not leave partial
-          mailbox captures. See <a href="docs/configuration/">configuration</a>{' '}
+          mailbox captures. See <a href="docs/configuration/">Configuration</a>{' '}
           for the request-body limit.
         </p>
       </DocSection>

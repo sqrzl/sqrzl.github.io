@@ -6,13 +6,13 @@ export function NotFoundContent() {
     <Section className="not-found-page page-container">
       <h1>Page not found</h1>
       <p>
-        The address may have changed. Return home or open the documentation
-        index.
+        The address may have changed. Find the guide you need in the
+        documentation.
       </p>
       <p class="home-actions">
-        <ButtonLink href="./">Home</ButtonLink>
-        <ButtonLink href="docs/" variant="link">
-          Documentation
+        <ButtonLink href="docs/">Browse documentation</ButtonLink>{' '}
+        <ButtonLink href="./" variant="link">
+          Return home
         </ButtonLink>
       </p>
     </Section>

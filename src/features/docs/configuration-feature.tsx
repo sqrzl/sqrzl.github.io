@@ -6,13 +6,14 @@ export default function ConfigurationDocsFeature() {
     <DocsLayout
       current="configuration"
       title="Configuration"
-      description="Set the few runtime options most local setups need in Compose."
+      description="Configure authentication, storage, ports, and request limits in Docker Compose."
     >
       <DocSection title="Authentication">
         <p>
-          The checked-in Compose setup configures shared local credentials and
-          admin sign-in with <code>admin</code> and <code>sqrzl-secret</code>.
-          Change these values before sharing a local environment.
+          The repository’s Compose file sets the local credentials for provider
+          requests and admin sign-in to <code>admin</code> and{' '}
+          <code>sqrzl-secret</code>. Change these values before sharing a local
+          environment.
         </p>
         <p>
           For an open development instance, remove{' '}

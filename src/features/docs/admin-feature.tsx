@@ -1,5 +1,6 @@
 import { DocSection } from '../../components/doc-section';
 import { DocsLayout } from '../../components/docs-layout';
+import { CodeBlock } from '../../components/ui/code-block';
 
 export default function AdminDocsFeature() {
   return (
@@ -18,8 +19,8 @@ export default function AdminDocsFeature() {
         </p>
         <p>
           If the instance has admin authentication enabled, sign in with its
-          configured username and password. The
-          <a href="docs/quick-start/"> local quickstart</a> also shows an open
+          configured username and password. The{' '}
+          <a href="docs/quick-start/">local quickstart</a> also shows an open
           loopback setup for disposable test data.
         </p>
       </DocSection>
@@ -33,16 +34,16 @@ export default function AdminDocsFeature() {
           on subsequent calls. The example uses the repository Compose
           credentials.
         </p>
-        <pre>
-          <code>{`curl --fail-with-body -c sqrzl.cookies \\
+        <CodeBlock
+          code={`curl --fail-with-body -c sqrzl.cookies \\
   --json '{"username":"admin","password":"sqrzl-secret"}' \\
   http://localhost:9001/admin/v1/auth/login
 curl --fail-with-body -b sqrzl.cookies \\
   --json '{"name":"uploads"}' \\
   http://localhost:9001/admin/v1/buckets
 curl --fail-with-body -b sqrzl.cookies \\
-  http://localhost:9001/admin/v1/buckets`}</code>
-        </pre>
+  http://localhost:9001/admin/v1/buckets`}
+        />
         <p>
           For an open instance, call the bucket endpoints directly without the
           login or cookie options. URL-encode paths such as object keys and

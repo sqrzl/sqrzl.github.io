@@ -6,7 +6,7 @@ export default function CompatibilityDocsFeature() {
     <DocsLayout
       current="compatibility"
       title="Compatibility"
-      description="Use the published operation boundaries and exact-source evidence for the behavior your app needs."
+      description="Check which operations Sqrzl supports and how each release is tested."
     >
       <DocSection title="Supported scope">
         <p>
@@ -14,8 +14,8 @@ export default function CompatibilityDocsFeature() {
           variants are rejected explicitly; deferred services have no current
           support contract. Sqrzl is intended for development and CI, with local
           capture and simulated delivery. It does not provide cloud IAM, real
-          email or SMS delivery, or Google OAuth issuance or validation. The
-          <a href="docs/vault/"> local vault adapters</a> emulate selected key,
+          email or SMS delivery, or Google OAuth issuance or validation. The{' '}
+          <a href="docs/vault/">local vault adapters</a> emulate selected key,
           encryption, and secret operations.
         </p>
         <p>
@@ -27,7 +27,7 @@ export default function CompatibilityDocsFeature() {
           boundary. A passing request does not establish full provider parity.
         </p>
       </DocSection>
-      <DocSection title="References by surface">
+      <DocSection title="Provider and API guides">
         <ul>
           <li>
             <a href="docs/s3/">Amazon S3</a>,{' '}
@@ -52,7 +52,7 @@ export default function CompatibilityDocsFeature() {
           </li>
         </ul>
       </DocSection>
-      <DocSection title="Versioned certified subset">
+      <DocSection title="Certified operations">
         <p>
           The <code>local-core-v1</code> profile defines nine selected scopes:
           six plaintext SMTP command contracts (session, envelope, DATA, RSET,

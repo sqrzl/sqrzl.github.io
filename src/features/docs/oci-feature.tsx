@@ -6,7 +6,7 @@ export default function OciDocsFeature() {
     <DocsLayout
       current="oci"
       title="Connect OCI Object Storage"
-      description="Configure an OCI client to use Sqrzl's local Object Storage endpoint."
+      description="Set the local endpoint and namespace, then configure request signing for your OCI client."
     >
       <DocSection title="Connection settings">
         <dl class="settings-list">

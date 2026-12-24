@@ -7,15 +7,11 @@ export function ComposeQuickStart() {
       className="home-section start-section"
       ariaLabelledBy="start-heading"
     >
-      <div>
-        <h2 id="start-heading">Start the emulator</h2>
-        <p>Pull the published Docker image.</p>
-      </div>
+      <h2 id="start-heading">Pull the Docker image</h2>
       <CodeBlock code="docker pull ghcr.io/sqrzl/sqrzl:latest" />
       <p>
-        The <a href="docs/quick-start/">quickstart</a> shows how to run the
-        image, keep data between restarts, and connect the provider APIs, admin
-        UI, and MCP.
+        Follow the <a href="docs/quick-start/">quickstart</a> to run the
+        container, keep data between restarts, and check the local endpoints.
       </p>
     </Section>
   );

@@ -3,10 +3,10 @@ import { PageHeader } from '@askrjs/themes/page-header';
 import { DocsSidebar } from './docs-sidebar';
 
 type DocsLayoutProps = {
-  current?: string;
-  title: string;
-  description: string;
-  children?: unknown;
+  readonly current?: string;
+  readonly title: string;
+  readonly description: string;
+  readonly children?: unknown;
 };
 
 export function DocsLayout({
